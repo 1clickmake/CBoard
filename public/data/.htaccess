@@ -1,6 +1,4 @@
-Options -Indexes
-<FilesMatch "\.(php|phtml|phar|pl|py|jsp|asp|sh|cgi)$">
+# Disable script execution in uploaded data directory
+<FilesMatch "\.(php|php[0-9]|phtml|phar|pl|py|jsp|asp|sh|cgi)$">
     Require all denied
 </FilesMatch>
-RemoveHandler .php .phtml
-RemoveType .php .phtml

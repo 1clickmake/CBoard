@@ -150,7 +150,7 @@
         }
 
         $('#mailForm').on('submit', function() {
-            var html = window.asamiyaEditor ? window.asamiyaEditor.getHTML() : '';
+            var html = window.ceditor ? window.ceditor.getHTML() : '';
             $('#content').val(html);
 
             // Check if subject/content is empty

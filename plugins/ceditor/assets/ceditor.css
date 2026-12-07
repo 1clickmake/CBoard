@@ -1,0 +1,279 @@
+/*
+ * CEditor CSS
+ * Glassmorphism-based design + Smart File Card Extension
+ * https://github.com/1clickmake/CEditor
+ */
+
+.ceditor-wrapper {
+    width: 100%;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+    font-family: inherit;
+    color: inherit;
+}
+
+.ceditor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.78);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ceditor-toolbar-group {
+    display: flex;
+    gap: 2px;
+    padding-right: 10px;
+    margin-right: 5px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ceditor-toolbar-group:last-child {
+    border-right: none;
+}
+
+.ceditor-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #cbd5e1;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.ceditor-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.ceditor-btn.active {
+    background: rgba(79, 172, 254, 0.25);
+    color: #4facfe;
+    border: 1px solid rgba(79, 172, 254, 0.45);
+}
+
+.ceditor-select {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #cbd5e1;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 5px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.ceditor-select:hover, .ceditor-select:focus {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ceditor-select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.ceditor-color-picker {
+    background: transparent;
+    border: none;
+    width: 32px;
+    height: 32px;
+    padding: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.ceditor-color-picker:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.ceditor-content {
+    padding: 20px;
+    min-height: 240px;
+    outline: none;
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-y: auto;
+    transition: background-color 0.2s ease;
+}
+
+.ceditor-content.drag-over {
+    background: rgba(79, 172, 254, 0.08);
+    outline: 2px dashed #4facfe;
+    outline-offset: -6px;
+}
+
+.ceditor-content[data-placeholder]:empty:before {
+    content: attr(data-placeholder);
+    color: #94a3b8;
+    pointer-events: none;
+    display: block;
+}
+
+.ceditor-content p {
+    margin: 0 0 1em 0;
+}
+
+.ceditor-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.ceditor-content iframe {
+    max-width: 100%;
+    border-radius: 8px;
+    margin: 10px 0;
+    background: #000;
+}
+
+.ceditor-html-area {
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #111520;
+    color: #4facfe;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    border: none;
+    outline: none;
+    resize: none;
+    overflow-y: auto;
+}
+
+.ceditor-content a {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+.ceditor-content a:hover {
+    text-decoration: underline;
+}
+
+.ceditor-content blockquote {
+    border-left: 4px solid #4facfe;
+    padding-left: 15px;
+    margin-left: 0;
+    opacity: 0.85;
+    font-style: italic;
+    background: rgba(148, 163, 184, 0.08);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-radius: 0 8px 8px 0;
+}
+
+.ceditor-content hr {
+    border: 0;
+    height: 1px;
+    background: rgba(148, 163, 184, 0.3);
+    margin: 20px 0;
+}
+
+.ceditor-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: rgba(148, 163, 184, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.ceditor-content table, .ceditor-content th, .ceditor-content td {
+    border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.ceditor-content th, .ceditor-content td {
+    padding: 10px;
+    text-align: left;
+}
+
+.ceditor-content th {
+    background: rgba(79, 172, 254, 0.12);
+    font-weight: bold;
+}
+
+/* Smart Inline File Attachment Card */
+.ceditor-file-card, .asamiya-file-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    background: rgba(99, 102, 241, 0.08);
+    max-width: 520px;
+    user-select: none;
+}
+
+.ceditor-file-card, .asamiya-file-card .file-icon {
+    font-size: 22px;
+    color: #6366f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.14);
+}
+
+.ceditor-file-card, .asamiya-file-card .file-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ceditor-file-card, .asamiya-file-card .file-name {
+    font-weight: 600;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ceditor-file-card, .asamiya-file-card .file-size {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.ceditor-file-card, .asamiya-file-card .btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: #6366f1;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease;
+}
+
+.ceditor-file-card, .asamiya-file-card .btn-download:hover {
+    background: #4f46e5;
+}

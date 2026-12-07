@@ -127,14 +127,14 @@ $(document).ready(function() {
         }
     });
 
-    if (!window.asamiyaEditor) {
+    if (!window.ceditor) {
         $('input[name="editor_mode"][value="html"]').prop('checked', true);
         $('#visual-editor-wrapper').hide();
         $('#html-editor-wrapper').show();
     }
 
     $('#writeForm').on('submit', function() {
-        if (!window.asamiyaEditor || $('input[name="editor_mode"]:checked').val() === 'html') {
+        if (!window.ceditor || $('input[name="editor_mode"]:checked').val() === 'html') {
             $('#content').val($('#html_content').val());
         }
     });

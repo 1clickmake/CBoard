@@ -92,14 +92,14 @@ include_header($title, $siteConfig);
 <script>
 $(document).ready(function() {
     // Fallback when the editor plugin is absent: fall back to raw HTML mode
-    if (!window.asamiyaEditor) {
+    if (!window.ceditor) {
         $('input[name="editor_mode"][value="html"]').prop('checked', true);
         $('#visual-editor-wrapper').hide();
         $('#html-editor-wrapper').show();
     }
 
     $('#writeForm').on('submit', function() {
-        if (!window.asamiyaEditor) {
+        if (!window.ceditor) {
             $('#content').val($('#html_content').val());
         }
     });

@@ -791,7 +791,7 @@ class AdminController extends BaseController {
                 'port' => $_ENV['SMTP_PORT'] ?? '465',
                 'user' => $_ENV['SMTP_USER'] ?? '',
                 'pass' => $_ENV['SMTP_PASS'] ?? '', // Usually hidden
-                'from_name' => $_ENV['SMTP_FROM_NAME'] ?? 'Neuron AI Admin'
+                'from_name' => $_ENV['SMTP_FROM_NAME'] ?? 'CBoard Admin'
             ]
         ]);
     }
@@ -803,7 +803,7 @@ class AdminController extends BaseController {
         $port = $_POST['smtp_port'] ?? '465';
         $user = $_POST['smtp_user'] ?? '';
         $pass = $_POST['smtp_pass'] ?? '';
-        $fromName = $_POST['smtp_from_name'] ?? 'Neuron AI Admin';
+        $fromName = $_POST['smtp_from_name'] ?? 'CBoard Admin';
 
         // Update .env file
         $envPath = __DIR__ . '/../../.env';

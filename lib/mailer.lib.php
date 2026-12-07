@@ -49,7 +49,7 @@ class Mailer {
             $mail->CharSet = 'UTF-8';
 
             // Recipients
-            $mail->setFrom($mail->Username, $_ENV['SMTP_FROM_NAME'] ?? 'Neuron AI Admin');
+            $mail->setFrom($mail->Username, $_ENV['SMTP_FROM_NAME'] ?? 'CBoard Admin');
             
             if (is_array($to)) {
                 foreach ($to as $address) {
