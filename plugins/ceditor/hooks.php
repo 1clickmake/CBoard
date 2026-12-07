@@ -4,7 +4,7 @@
  * CEditor Plugin Hooks
  */
 
-const CEDITOR_ASSET_V = '1.0.1';
+const CEDITOR_ASSET_V = '1.0.2';
 
 add_action('board_editor_head', function() {
 ?>
@@ -23,6 +23,7 @@ add_action('board_editor_scripts', function($csrf_token = '', $boardSlug = '', $
     $contentId = $options['contentId'] ?? 'content';
     $htmlId = $options['htmlId'] ?? 'html_content';
     $uploadUrl = $options['uploadUrl'] ?? ('/board/upload-image/' . $boardSlug);
+    $fileUploadUrl = $options['fileUploadUrl'] ?? ($boardSlug !== '' ? ('/board/upload-file/' . $boardSlug) : '');
     $height = $options['height'] ?? '400px';
     $exposeAs = $options['exposeAs'] ?? null;
 ?>
@@ -31,6 +32,7 @@ add_action('board_editor_scripts', function($csrf_token = '', $boardSlug = '', $
 (function() {
     const CEDITOR_CSRF = <?= json_encode((string)$csrf_token) ?>;
     const CEDITOR_UPLOAD_URL = <?= json_encode((string)$uploadUrl) ?>;
+    const CEDITOR_FILE_UPLOAD_URL = <?= json_encode((string)$fileUploadUrl) ?>;
     const FORM_ID = <?= json_encode((string)$formId) ?>;
     const CONTENT_ID = <?= json_encode((string)$contentId) ?>;
     const HTML_ID = <?= json_encode((string)$htmlId) ?>;
@@ -65,6 +67,7 @@ add_action('board_editor_scripts', function($csrf_token = '', $boardSlug = '', $
         placeholder: 'Write your content here...',
         height: <?= json_encode((string)$height) ?>,
         imageUploadUrl: CEDITOR_UPLOAD_URL,
+        fileUploadUrl: CEDITOR_FILE_UPLOAD_URL,
         csrfToken: CEDITOR_CSRF
     });
 

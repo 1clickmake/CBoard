@@ -73,6 +73,8 @@ return function(FastRoute\RouteCollector $r) {
     $r->addRoute('POST', '/board/delete/{id:\d+}', ['App\Controllers\BoardController', 'delete']);
     $r->addRoute('POST', '/board/bulk-delete', ['App\Controllers\BoardController', 'bulkDelete']);
     $r->addRoute('POST', '/board/upload-image/{slug}', ['App\Controllers\BoardController', 'uploadEditorImage']);
+    $r->addRoute('POST', '/board/upload-file/{slug}', ['App\Controllers\BoardController', 'uploadEditorFile']);
+    $r->addRoute('GET', '/board/download-file/{slug}/{file}', ['App\Controllers\BoardController', 'downloadEditorFile']);
     $r->addRoute('GET', '/board/download/{id:\d+}', ['App\Controllers\BoardController', 'download']);
     
     // Reply (답글) Routes

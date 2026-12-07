@@ -819,6 +819,46 @@ class BoardController extends BaseController {
         return $this->json(['error' => 'Upload failed']);
     }
 
+    public function uploadEditorFile($vars) {
+        if (!isset($_SESSION['user'])) {
+            return $this->json(['error' => 'Unauthorized']);
+        }
+        if (!\App\Core\Csrf::verify($_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '')) {
+            return $this->json(['error' => 'CSRF validation failed']);
+        }
+
+        $slug = $vars['slug'] ?? 'default';
+        if (isset($_FILES['file']) && $_FILES['file']['error'] === UPLOAD_ERR_OK) {
+            $fileService = new FileService();
+            return $this->json($fileService->uploadEditorFile($_FILES['file'], $slug));
+        }
+        return $this->json(['error' => 'Upload failed']);
+    }
+
+    public function downloadEditorFile($vars) {
+        $slug = preg_replace('/[^a-zA-Z0-9_-]/', '', (string)($vars['slug'] ?? ''));
+        $file = basename((string)($vars['file'] ?? ''));
+        if ($slug === '' || $file === '' || strpos($file, '..') !== false) {
+            $this->notFound('File not found.');
+        }
+
+        $filePath = CM_PUBLIC_PATH . '/data/' . $slug . '/' . $file;
+        if (!is_file($filePath)) {
+            $this->notFound('File not found.');
+        }
+
+        $downloadName = basename((string)($_GET['name'] ?? $file));
+        $downloadName = str_replace(["\r", "\n", '"'], '', $downloadName) ?: $file;
+
+        header('Content-Description: File Transfer');
+        header('Content-Type: application/octet-stream');
+        header('Content-Disposition: attachment; filename="' . $downloadName . '"');
+        header('X-Content-Type-Options: nosniff');
+        header('Content-Length: ' . filesize($filePath));
+        readfile($filePath);
+        exit;
+    }
+
     public function download($vars) {
         $fileId = $vars['id'];
         $db = Database::getInstance();

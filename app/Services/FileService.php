@@ -7,6 +7,7 @@ use App\Core\Database;
 class FileService {
     private $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf'];
     private $allowedEditorExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+    private $allowedEditorFileExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'txt', 'md', 'csv', 'zip', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'hwp', 'hwpx'];
     private $maxFileSize = 10485760; // 10MB
 
     private function ensureUploadProtection($fullPath) {
@@ -133,6 +134,40 @@ class FileService {
             if (move_uploaded_file($file['tmp_name'], $targetFile)) {
                 $this->resizeImage($targetFile, 1000);
                 return ['url' => $uploadDir . $newName];
+            }
+        }
+        return ['error' => 'Upload failed'];
+    }
+
+    public function uploadEditorFile($file, $boardSlug) {
+        $boardSlug = $this->safeSlug($boardSlug);
+        $uploadDir = '/data/' . $boardSlug . '/';
+        $fullPath = CM_PUBLIC_PATH . $uploadDir;
+
+        $this->ensureUploadProtection($fullPath);
+
+        if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK) {
+            $size = (int)($file['size'] ?? 0);
+            if ($size > $this->maxFileSize) {
+                return ['error' => 'File too large (max 10MB)'];
+            }
+            $originalName = basename((string)$file['name']);
+            $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+            if (!in_array($extension, $this->allowedEditorFileExtensions, true)) {
+                return ['error' => 'File type not allowed'];
+            }
+
+            $uuid = bin2hex(random_bytes(8));
+            $storedName = 'efile_' . $uuid . '.' . $extension;
+            $targetFile = $fullPath . $storedName;
+
+            if (move_uploaded_file($file['tmp_name'], $targetFile)) {
+                return [
+                    'file_uuid' => $uuid,
+                    'name' => $originalName,
+                    'size' => $size,
+                    'download_url' => '/board/download-file/' . $boardSlug . '/' . $storedName . '?name=' . rawurlencode($originalName),
+                ];
             }
         }
         return ['error' => 'Upload failed'];
