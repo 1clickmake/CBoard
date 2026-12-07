@@ -308,7 +308,17 @@ p {
 
 /* Common Container */
 .basic-container {
-    margin-top: 5rem;
+    margin-top: 3rem;
+}
+
+/* Align main content container width with .simple-inner header/footer */
+@media (min-width: 769px) {
+    .container,
+    .container.basic-container {
+        max-width: 1140px !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
 }
 
 /* ---------------- LIST PAGE ---------------- */
