@@ -2176,6 +2176,18 @@ p {
         justify-content: flex-end;
         font-size: 12px;
     }
+    .container, .basic-container {
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+    .basic-container {
+        margin-top: 1.25rem !important;
+    }
+    .glass-card {
+        padding: 14px 12px !important;
+        border-radius: 12px;
+        margin-bottom: 1.25rem;
+    }
 }
 
 .simple-topbar-right a:hover {
