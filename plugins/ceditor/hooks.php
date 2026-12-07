@@ -4,7 +4,7 @@
  * CEditor Plugin Hooks
  */
 
-const CEDITOR_ASSET_V = '1.0.0';
+const CEDITOR_ASSET_V = '1.0.1';
 
 add_action('board_editor_head', function() {
 ?>
