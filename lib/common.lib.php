@@ -460,3 +460,78 @@ function t($key, $params = [], $scope = null) {
 function t_admin($key, $params = []) {
     return t($key, $params, 'admin');
 }
+
+/**
+ * Sanitize HTML to prevent XSS while allowing safe tags
+ */
+function clean_html($html) {
+    if (empty($html) || !is_string($html)) return '';
+
+    if (!class_exists('DOMDocument')) {
+        return strip_tags($html);
+    }
+
+    $dom = new DOMDocument();
+    libxml_use_internal_errors(true);
+    $encoded = function_exists('mb_encode_numericentity')
+        ? mb_encode_numericentity($html, [0x80, 0x10FFFF, 0, 0x1FFFFF], 'UTF-8')
+        : $html;
+    $dom->loadHTML($encoded, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+
+    $allowedTags = ['p', 'br', 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'ul', 'ol', 'li', 'blockquote', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'img', 'a', 'span', 'div', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'pre', 'code', 'font'];
+    $allowedAttributes = ['href', 'src', 'alt', 'title', 'class', 'style', 'target', 'width', 'height', 'align', 'valign', 'colspan', 'rowspan', 'border', 'cellpadding', 'cellspacing', 'color', 'size', 'face'];
+    $dangerousTags = ['script', 'iframe', 'object', 'embed', 'applet', 'meta', 'link', 'style', 'form', 'input', 'button', 'select', 'textarea', 'head', 'body', 'html'];
+
+    $xpath = new DOMXPath($dom);
+    $elements = [];
+    foreach ($xpath->query('//*') as $node) {
+        $elements[] = $node;
+    }
+
+    foreach ($elements as $node) {
+        if (!$node->parentNode) {
+            continue;
+        }
+        if (!in_array($node->nodeName, $allowedTags, true)) {
+            if (in_array($node->nodeName, $dangerousTags, true)) {
+                $node->parentNode->removeChild($node);
+            } else {
+                $fragment = $dom->createDocumentFragment();
+                while ($node->childNodes->length > 0) {
+                    $fragment->appendChild($node->childNodes->item(0));
+                }
+                $node->parentNode->replaceChild($fragment, $node);
+            }
+            continue;
+        }
+
+        if ($node->hasAttributes()) {
+            $attributesToRemove = [];
+            foreach ($node->attributes as $attr) {
+                $attrName = strtolower($attr->name);
+                if (!in_array($attrName, $allowedAttributes, true)) {
+                    $attributesToRemove[] = $attr->name;
+                } else {
+                    $attrValue = strtolower(trim($attr->value));
+                    $decodedValue = html_entity_decode($attrValue, ENT_QUOTES, 'UTF-8');
+                    $decodedValue = preg_replace('/[\x00-\x1F\x7F]/', '', $decodedValue);
+
+                    if (stripos($decodedValue, 'javascript:') !== false ||
+                        stripos($decodedValue, 'vbscript:') !== false ||
+                        stripos($decodedValue, 'file:') !== false) {
+                        $attributesToRemove[] = $attr->name;
+                    }
+                    if (stripos($decodedValue, 'data:') !== false && stripos($decodedValue, 'data:image') !== 0) {
+                        $attributesToRemove[] = $attr->name;
+                    }
+                }
+            }
+            foreach ($attributesToRemove as $attrName) {
+                $node->removeAttribute($attrName);
+            }
+        }
+    }
+
+    return $dom->saveHTML();
+}
